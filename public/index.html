@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecoveryFit - Workout Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            color: #222222;
+        }
+
+        header {
+            background: #191919;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F28C28;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        nav a {
+            color: #dddddd;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #F28C28;
+        }
+
+        .welcome {
+            background: #252525;
+            color: white;
+            padding: 35px 7%;
+        }
+
+        .welcome h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #bbbbbb;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        main {
+            width: 86%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            margin-bottom: 25px;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            border-left: 3px solid #F28C28;
+            padding-left: 13px;
+            min-width: 150px;
+        }
+
+        .stat h3 {
+            color: #666666;
+            font-size: 13px;
+            font-weight: normal;
+            margin: 0 0 8px;
+        }
+
+        .stat p {
+            font-size: 23px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .section-description {
+            color: #666666;
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            background: white;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #F28C28;
+        }
+
+        form p {
+            margin-bottom: 17px;
+        }
+
+        button, .button {
+            display: inline-block;
+            background: #F28C28;
+            color: #171717;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .button:hover {
+            background: #df781b;
+        }
+
+        .small-link {
+            color: #b85e0b;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .small-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #191919;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            main {
+                width: 92%;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/logo.png" alt="RecoveryFit Team Logo">
+            RecoveryFit
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#workouts">Workouts</a>
+            <a href="#recovery">Recovery</a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <h1>Welcome to RecoveryFit</h1>
+        <p>
+            Keep your workout records in one place and keep an eye on your recovery.
+        </p>
+    </section>
+
+    <main>
+
+        <section class="section" id="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>Total Workouts</h3>
+                    <p id="totalWorkouts">0</p>
+                </div>
+
+                <div class="stat">
+                    <h3>Recovery Status</h3>
+                    <p id="recoveryStatus">Not recorded</p>
+                </div>
+
+                <div class="stat">
+                    <h3>Workouts This Week</h3>
+                    <p><span id="weeklyGoal">0</span> / 4</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="workouts">
+            <h2>Workout History</h2>
+            <p class="section-description">
+                View the workouts you have already recorded.
+            </p>
+            <a href="/workouts" class="small-link">Open workout history</a>
+        </section>
+
+        <section class="section" id="create-workout">
+            <h2>Add a Workout</h2>
+            <p class="section-description">
+                Enter the details of your training session below.
+            </p>
+
+            <form action="/workouts" method="POST">
+
+                <p>
+                    <label>Exercise Name</label>
+                    <input type="text" name="exercise"
+                           placeholder="Example: Bench Press" required>
+                </p>
+
+                <p>
+                    <label>Muscle Group</label>
+                    <select name="muscleGroup" required>
+                        <option value="">Choose a muscle group</option>
+                        <option>Chest</option>
+                        <option>Back</option>
+                        <option>Shoulders</option>
+                        <option>Arms</option>
+                        <option>Legs</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label>Sets</label>
+                    <input type="number" name="sets" min="1"
+                           placeholder="Example: 3" required>
+                </p>
+
+                <p>
+                    <label>Repetitions</label>
+                    <input type="number" name="repetitions" min="1"
+                           placeholder="Example: 10" required>
+                </p>
+
+                <p>
+                    <label>Weight (kg)</label>
+                    <input type="number" name="weight" min="0"
+                           step="0.5" placeholder="Example: 60" required>
+                </p>
+
+                <p>
+                    <label>Workout Date</label>
+                    <input type="date" name="date" required>
+                </p>
+
+                <button type="submit">Save Workout</button>
+            </form>
+        </section>
+
+        <section class="section" id="recovery">
+            <h2>Recovery Tracker</h2>
+            <p class="section-description">
+                Record how you slept and how your muscles are feeling.
+            </p>
+
+            <form action="/recovery" method="POST">
+
+                <p>
+                    <label>Hours of Sleep</label>
+                    <input type="number" name="sleep" min="0"
+                           max="24" step="0.5"
+                           placeholder="Example: 8" required>
+                </p>
+
+                <p>
+                    <label>Muscle Soreness (1–10)</label>
+                    <input type="number" name="soreness" min="1"
+                           max="10" placeholder="Example: 4" required>
+                </p>
+
+                <p>
+                    <label>Recovery Status</label>
+                    <select name="status" required>
+                        <option value="">Choose your status</option>
+                        <option>Ready</option>
+                        <option>Moderate</option>
+                        <option>Needs Rest</option>
+                    </select>
+                </p>
+
+                <button type="submit">Save Recovery</button>
+            </form>
+
+            <p>
+                <a href="/recovery" class="small-link">
+                    View recovery history
+                </a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        RecoveryFit | Workout and Recovery Tracker
+    </footer>
+
+    <script>
+        fetch('/dashboard-data')
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                document.getElementById('totalWorkouts').textContent =
+                    data.totalWorkouts;
+
+                document.getElementById('recoveryStatus').textContent =
+                    data.recoveryStatus;
+
+                document.getElementById('weeklyGoal').textContent =
+                    data.weeklyGoal;
+            })
+            .catch(function(error) {
+                console.log('Could not load dashboard information:', error);
+            });
+    </script>
+
+</body>
+</html>
