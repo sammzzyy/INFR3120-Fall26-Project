@@ -226,8 +226,9 @@ app.get('/dashboard-data', function(req, res) {
     });
 });
 
-app.listen(3000);
+var port = process.env.PORT || 3000;
 
-console.log('RecoveryFit running at http://localhost:3000/');
-
+app.listen(port, function() {
+    console.log('RecoveryFit running at port ' + port);
+});
 module.exports = app;
