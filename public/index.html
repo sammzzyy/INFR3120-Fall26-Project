@@ -69,6 +69,22 @@
             line-height: 1.5;
         }
 
+        .hero-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #F28C28;
+            color: #171717;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .hero-button:hover {
+            background: #df781b;
+        }
+
         main {
             width: 86%;
             max-width: 1100px;
@@ -173,6 +189,35 @@
             text-decoration: underline;
         }
 
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .recent-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .recent-table th, .recent-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dddddd;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .recent-table th {
+            background: #191919;
+            color: white;
+        }
+
+        .empty-row {
+            color: #666666;
+        }
+
         footer {
             background: #191919;
             color: #aaaaaa;
@@ -226,6 +271,7 @@
         <p>
             Keep your workout records in one place and keep an eye on your recovery.
         </p>
+        <a class="hero-button" href="#create-workout">Add a Workout</a>
     </section>
 
     <main>
@@ -248,6 +294,28 @@
                     <h3>Workouts This Week</h3>
                     <p><span id="weeklyGoal">0</span> / 4</p>
                 </div>
+            </div>
+
+            <h3>Recent Workouts</h3>
+            <p class="section-description">
+                Your five most recently recorded workout sessions.
+            </p>
+            <div class="table-wrap">
+                <table class="recent-table">
+                    <thead>
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Muscle Group</th>
+                            <th>Sets</th>
+                            <th>Repetitions</th>
+                            <th>Weight</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentWorkoutsTable">
+                        <tr><td class="empty-row" colspan="6">Loading workout records...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
@@ -373,6 +441,39 @@
 
                 document.getElementById('weeklyGoal').textContent =
                     data.weeklyGoal;
+
+                var recentTable = document.getElementById('recentWorkoutsTable');
+                recentTable.textContent = '';
+
+                if (data.recentWorkouts.length === 0) {
+                    var emptyRow = document.createElement('tr');
+                    var emptyCell = document.createElement('td');
+                    emptyCell.colSpan = 6;
+                    emptyCell.className = 'empty-row';
+                    emptyCell.textContent = 'No workouts have been added yet.';
+                    emptyRow.appendChild(emptyCell);
+                    recentTable.appendChild(emptyRow);
+                } else {
+                    data.recentWorkouts.forEach(function(workout) {
+                        var row = document.createElement('tr');
+                        var values = [
+                            workout.exercise,
+                            workout.muscleGroup,
+                            workout.sets,
+                            workout.repetitions,
+                            workout.weight + ' kg',
+                            workout.date
+                        ];
+
+                        values.forEach(function(value) {
+                            var cell = document.createElement('td');
+                            cell.textContent = value;
+                            row.appendChild(cell);
+                        });
+
+                        recentTable.appendChild(row);
+                    });
+                }
             })
             .catch(function(error) {
                 console.log('Could not load dashboard information:', error);

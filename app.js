@@ -4,8 +4,46 @@ var bodyParser = require('body-parser');
 
 var app = express();
 
+// Part 1 stores records in memory while the server is running.
+// Records reset when the server restarts; persistent storage is outside this release.
 var workouts = [];
 var recoveryRecords = [];
+
+
+// Escape user-entered values before inserting them into HTML responses.
+function escapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Check submitted workout values on the server before saving them.
+function validWorkout(workout) {
+    return Boolean(
+        workout.exercise &&
+        workout.muscleGroup &&
+        Number.isInteger(Number(workout.sets)) && Number(workout.sets) > 0 &&
+        Number.isInteger(Number(workout.repetitions)) && Number(workout.repetitions) > 0 &&
+        Number.isFinite(Number(workout.weight)) && Number(workout.weight) >= 0 &&
+        /^\d{4}-\d{2}-\d{2}$/.test(workout.date)
+    );
+}
+
+// Check submitted recovery values on the server before saving them.
+function validRecovery(record) {
+    return (
+        record.sleep !== '' &&
+        Number.isFinite(Number(record.sleep)) &&
+        Number(record.sleep) >= 0 && Number(record.sleep) <= 24 &&
+        record.soreness !== '' &&
+        Number.isInteger(Number(record.soreness)) &&
+        Number(record.soreness) >= 1 && Number(record.soreness) <= 10 &&
+        ['Ready', 'Moderate', 'Needs Rest'].includes(record.status)
+    );
+}
 
 app.use(bodyParser.urlencoded({ extended: false }));
 
@@ -19,12 +57,12 @@ app.get('/workouts', function(req, res) {
     workouts.forEach(function(workout) {
         table += `
             <tr>
-                <td>${workout.exercise}</td>
-                <td>${workout.muscleGroup}</td>
-                <td>${workout.sets}</td>
-                <td>${workout.repetitions}</td>
-                <td>${workout.weight} kg</td>
-                <td>${workout.date}</td>
+                <td>${escapeHtml(workout.exercise)}</td>
+                <td>${escapeHtml(workout.muscleGroup)}</td>
+                <td>${escapeHtml(workout.sets)}</td>
+                <td>${escapeHtml(workout.repetitions)}</td>
+                <td>${escapeHtml(workout.weight)} kg</td>
+                <td>${escapeHtml(workout.date)}</td>
             </tr>
         `;
     });
@@ -101,6 +139,10 @@ app.post('/workouts', function(req, res) {
         date: req.body.date
     };
 
+    if (!validWorkout(workout)) {
+        return res.status(400).send('Please enter valid workout details. Use the Back button to correct the form.');
+    }
+
     workouts.push(workout);
 
     console.log('New workout saved:');
@@ -117,9 +159,9 @@ app.get('/recovery', function(req, res) {
     recoveryRecords.forEach(function(record) {
         table += `
             <tr>
-                <td>${record.sleep} hours</td>
-                <td>${record.soreness}/10</td>
-                <td>${record.status}</td>
+                <td>${escapeHtml(record.sleep)} hours</td>
+                <td>${escapeHtml(record.soreness)}/10</td>
+                <td>${escapeHtml(record.status)}</td>
             </tr>
         `;
     });
@@ -190,6 +232,10 @@ app.post('/recovery', function(req, res) {
         status: req.body.status
     };
 
+    if (!validRecovery(record)) {
+        return res.status(400).send('Please enter valid recovery details. Use the Back button to correct the form.');
+    }
+
     recoveryRecords.push(record);
 
     console.log('New recovery record saved:');
@@ -222,7 +268,8 @@ app.get('/dashboard-data', function(req, res) {
     res.json({
         totalWorkouts: workouts.length,
         recoveryStatus: latestRecovery,
-        weeklyGoal: weeklyWorkouts.length
+        weeklyGoal: weeklyWorkouts.length,
+        recentWorkouts: workouts.slice(-5).reverse()
     });
 });
 
