@@ -1,6 +1,6 @@
 # RecoveryFit
 
-**INFR3120 – Project Part 1: First Release**
+**INFR3120 – Project Part 1**
 
 RecoveryFit is a workout and recovery tracking web application. It allows users to record workout sessions, record basic recovery information, and review their recent activity from a dashboard.
 
