@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.env
+**/.env
+**/service-account*.json
+**/*-firebase-adminsdk*.json
+*.log
+.DS_Store
+Thumbs.db

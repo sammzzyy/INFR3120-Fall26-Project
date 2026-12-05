@@ -1,0 +1,42 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Recovery check-in</p>
+    <h1>{{ isEditing ? 'Edit check-in' : 'Add a check-in' }}</h1>
+    <p class="page-intro">Record how much you slept and how your body is feeling.</p>
+  </div>
+</section>
+
+<div class="card loading-state" *ngIf="loading">Loading recovery record…</div>
+
+<section class="card form-card" *ngIf="!loading">
+  <form #recoveryForm="ngForm" (ngSubmit)="submit(recoveryForm)" class="form-grid">
+    <div class="field field-full">
+      <label for="recovery-date">Check-in date</label>
+      <input id="recovery-date" type="date" name="date" [(ngModel)]="record.date" required>
+    </div>
+    <div class="field">
+      <label for="sleep">Hours of sleep</label>
+      <input id="sleep" type="number" name="sleep" [(ngModel)]="record.sleep"
+             required min="0" max="24" step="0.5">
+    </div>
+    <div class="field">
+      <label for="soreness">Muscle soreness (1–10)</label>
+      <input id="soreness" type="number" name="soreness" [(ngModel)]="record.soreness"
+             required min="1" max="10" step="1">
+    </div>
+    <div class="field field-full">
+      <label for="status">Recovery status</label>
+      <select id="status" name="status" [(ngModel)]="record.status" required>
+        <option value="" disabled>Choose your status</option>
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button class="primary-button" type="submit" [disabled]="recoveryForm.invalid || busy">
+        {{ busy ? 'Saving…' : (isEditing ? 'Save changes' : 'Save check-in') }}
+      </button>
+      <a class="secondary-button" routerLink="/recovery">Cancel</a>
+    </div>
+  </form>
+  <p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+</section>

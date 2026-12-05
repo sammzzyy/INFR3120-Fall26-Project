@@ -1,0 +1,91 @@
+﻿<ng-container *ngIf="!loading; else loadingDashboard">
+  <p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+
+  <ng-container *ngIf="data as dashboard">
+    <section class="dashboard-hero">
+      <div>
+        <p class="eyebrow">Your activity at a glance</p>
+        <h1>Dashboard</h1>
+        <p class="page-intro">A steady routine includes training and time to recover.</p>
+      </div>
+      <a class="primary-button" routerLink="/workouts/new">Add a workout <span aria-hidden="true">+</span></a>
+    </section>
+
+    <section class="stat-grid" aria-label="Training summary">
+      <article class="card stat-card">
+        <p class="stat-label">Total workouts</p>
+        <p class="stat-value">{{ dashboard.totalWorkouts }}</p>
+        <p class="stat-note">All workouts recorded</p>
+      </article>
+      <article class="card stat-card">
+        <p class="stat-label">This week</p>
+        <p class="stat-value">{{ dashboard.weeklyWorkouts }} <span class="muted">/ {{ dashboard.weeklyTarget }}</span></p>
+        <p class="stat-note">Workout sessions this week</p>
+      </article>
+      <article class="card stat-card">
+        <p class="stat-label">Latest recovery</p>
+        <p class="stat-value">{{ dashboard.recoveryStatus }}</p>
+        <p class="stat-note">Most recent recovery check-in</p>
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <div class="section-heading">
+        <h2>Recent workouts</h2>
+        <a class="secondary-button" routerLink="/workouts">View workout history</a>
+      </div>
+      <div class="card table-card" *ngIf="dashboard.recentWorkouts.length; else noWorkouts">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Muscle group</th>
+                <th>Sets x reps</th>
+                <th>Weight</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let workout of dashboard.recentWorkouts">
+                <td>{{ workout.exercise }}</td>
+                <td>{{ workout.muscleGroup }}</td>
+                <td>{{ workout.sets }} x {{ workout.repetitions }}</td>
+                <td>{{ workout.weight }} kg</td>
+                <td>{{ workout.date | date:'mediumDate':'UTC' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ng-template #noWorkouts>
+        <div class="card empty-state">
+          <p>No workouts yet. Add your first workout to start your history.</p>
+          <a class="primary-button" routerLink="/workouts/new">Add a workout</a>
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="shortcut-grid" aria-label="RecoveryFit pages">
+      <a class="card shortcut-card" routerLink="/workouts">
+        <div>
+          <strong>Workout history</strong>
+          <span>Review, edit, or remove your training records.</span>
+        </div>
+        <span class="shortcut-arrow" aria-hidden="true">-&gt;</span>
+      </a>
+      <a class="card shortcut-card" routerLink="/recovery">
+        <div>
+          <strong>Recovery tracker</strong>
+          <span>Record sleep, soreness, and how you're feeling.</span>
+        </div>
+        <span class="shortcut-arrow" aria-hidden="true">-&gt;</span>
+      </a>
+    </section>
+  </ng-container>
+</ng-container>
+
+<ng-template #loadingDashboard>
+  <div class="card loading-state">Loading your dashboard...</div>
+</ng-template>
+

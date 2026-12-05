@@ -1,0 +1,55 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Workout record</p>
+    <h1>{{ isEditing ? 'Edit workout' : 'Add a workout' }}</h1>
+    <p class="page-intro">Enter the details of your training session.</p>
+  </div>
+</section>
+
+<div class="card loading-state" *ngIf="loading">Loading workout…</div>
+
+<section class="card form-card" *ngIf="!loading">
+  <form #workoutForm="ngForm" (ngSubmit)="submit(workoutForm)" class="form-grid">
+    <div class="field field-full">
+      <label for="exercise">Exercise name</label>
+      <input id="exercise" type="text" name="exercise" [(ngModel)]="workout.exercise"
+             required maxlength="80" placeholder="For example, bench press">
+    </div>
+
+    <div class="field">
+      <label for="muscle-group">Muscle group</label>
+      <select id="muscle-group" name="muscleGroup" [(ngModel)]="workout.muscleGroup" required>
+        <option value="" disabled>Choose a muscle group</option>
+        <option *ngFor="let group of muscleGroups" [value]="group">{{ group }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="workout-date">Workout date</label>
+      <input id="workout-date" type="date" name="date" [(ngModel)]="workout.date" required>
+    </div>
+    <div class="field">
+      <label for="sets">Sets</label>
+      <input id="sets" type="number" name="sets" [(ngModel)]="workout.sets"
+             required min="1" max="100" step="1">
+    </div>
+    <div class="field">
+      <label for="repetitions">Repetitions</label>
+      <input id="repetitions" type="number" name="repetitions" [(ngModel)]="workout.repetitions"
+             required min="1" max="500" step="1">
+    </div>
+    <div class="field field-full">
+      <label for="weight">Weight (kg)</label>
+      <input id="weight" type="number" name="weight" [(ngModel)]="workout.weight"
+             required min="0" max="1000" step="0.5">
+      <span class="field-hint">Use 0 kg for bodyweight exercises.</span>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit" [disabled]="workoutForm.invalid || busy">
+        {{ busy ? 'Saving…' : (isEditing ? 'Save changes' : 'Save workout') }}
+      </button>
+      <a class="secondary-button" routerLink="/workouts">Cancel</a>
+    </div>
+  </form>
+  <p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+</section>

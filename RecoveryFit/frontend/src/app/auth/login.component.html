@@ -1,0 +1,42 @@
+<div class="auth-layout">
+  <section class="auth-story">
+    <p class="eyebrow">Your training, in one place</p>
+    <h1>Build consistency. Give recovery a place too.</h1>
+    <p>
+      Keep a clear record of your workouts, sleep, soreness, and recovery status.
+      Sign in to see your own training history and weekly progress.
+    </p>
+    <div class="auth-points">
+      <div class="auth-point"><span class="auth-point-mark"></span>Workout history that stays with your account</div>
+      <div class="auth-point"><span class="auth-point-mark"></span>A simple check-in for how you're recovering</div>
+      <div class="auth-point"><span class="auth-point-mark"></span>Your records remain private to your account</div>
+    </div>
+  </section>
+
+  <section class="card auth-card">
+    <p class="eyebrow">Welcome back</p>
+    <h2>Login to RecoveryFit</h2>
+    <p class="muted">Use your email and password to continue.</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="submit(loginForm)">
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input id="login-email" type="email" name="email" ngModel required
+               autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" name="password" ngModel required
+               autocomplete="current-password" placeholder="Enter your password">
+      </div>
+      <button class="primary-button" type="submit" [disabled]="loginForm.invalid || busy">
+        {{ busy ? 'Signing in…' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+    <p class="auth-switch">
+      New to RecoveryFit? <a routerLink="/register">Create an account</a>
+    </p>
+  </section>
+</div>

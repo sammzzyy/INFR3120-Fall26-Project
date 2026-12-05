@@ -1,0 +1,52 @@
+<div class="auth-layout">
+  <section class="auth-story">
+    <p class="eyebrow">Start with a record</p>
+    <h1>Make your progress easier to see.</h1>
+    <p>
+      Create a private account to track training sessions and recovery check-ins.
+      You can review, update, or remove your own records whenever you need.
+    </p>
+    <div class="auth-points">
+      <div class="auth-point"><span class="auth-point-mark"></span>One login for workouts and recovery</div>
+      <div class="auth-point"><span class="auth-point-mark"></span>Private records tied to your account</div>
+      <div class="auth-point"><span class="auth-point-mark"></span>A dashboard for your recent activity</div>
+    </div>
+  </section>
+
+  <section class="card auth-card">
+    <p class="eyebrow">Create your account</p>
+    <h2>Join RecoveryFit</h2>
+    <p class="muted">Your password is handled by Firebase Authentication.</p>
+
+    <form #registerForm="ngForm" (ngSubmit)="submit(registerForm)">
+      <div class="field">
+        <label for="register-name">Full name</label>
+        <input id="register-name" type="text" name="displayName" ngModel required
+               maxlength="80" autocomplete="name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="register-email">Email address</label>
+        <input id="register-email" type="email" name="email" ngModel required
+               autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" name="password" ngModel required
+               minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+      </div>
+      <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <input id="confirm-password" type="password" name="confirmPassword" ngModel required
+               minlength="8" autocomplete="new-password" placeholder="Enter it again">
+      </div>
+      <button class="primary-button" type="submit" [disabled]="registerForm.invalid || busy">
+        {{ busy ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+    <p class="auth-switch">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </section>
+</div>

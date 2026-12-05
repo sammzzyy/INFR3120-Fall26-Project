@@ -1,0 +1,51 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Your training record</p>
+    <h1>Workout history</h1>
+    <p class="page-intro">Review and manage workouts saved to your account.</p>
+  </div>
+  <a class="primary-button" routerLink="/workouts/new">Add a workout <span aria-hidden="true">＋</span></a>
+</section>
+
+<p class="error-message" *ngIf="error" role="alert">{{ error }}</p>
+
+<div class="card loading-state" *ngIf="loading">Loading workout records…</div>
+
+<div class="card empty-state" *ngIf="!loading && !error && workouts.length === 0">
+  <p>You have not added a workout yet.</p>
+  <a class="primary-button" routerLink="/workouts/new">Add your first workout</a>
+</div>
+
+<section class="card table-card" *ngIf="!loading && workouts.length > 0">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Exercise</th>
+          <th>Muscle group</th>
+          <th>Sets</th>
+          <th>Reps</th>
+          <th>Weight</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let workout of workouts">
+          <td>{{ workout.exercise }}</td>
+          <td>{{ workout.muscleGroup }}</td>
+          <td>{{ workout.sets }}</td>
+          <td>{{ workout.repetitions }}</td>
+          <td>{{ workout.weight }} kg</td>
+          <td>{{ workout.date | date:'mediumDate':'UTC' }}</td>
+          <td>
+            <div class="table-actions">
+              <a [routerLink]="['/workouts', workout.id, 'edit']">Edit</a>
+              <button type="button" (click)="deleteWorkout(workout)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

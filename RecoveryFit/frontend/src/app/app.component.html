@@ -1,0 +1,29 @@
+<div class="site-shell">
+  <header class="site-header">
+    <div class="brand">
+      <img src="/logo.png" alt="" class="brand-logo">
+      <div>
+        <div class="brand-name">RecoveryFit</div>
+        <div class="brand-caption">TRAIN WELL. RECOVER WELL.</div>
+      </div>
+    </div>
+
+    <nav class="account-nav" aria-label="Account">
+      <ng-container *ngIf="auth.user$ | async; else signedOut">
+        <button class="nav-button" type="button" (click)="logout()">Logout</button>
+      </ng-container>
+      <ng-template #signedOut>
+        <a class="nav-button" routerLink="/login">Login</a>
+      </ng-template>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="site-footer">
+    <span>RecoveryFit</span>
+    <span>Workout and recovery tracker</span>
+  </footer>
+</div>
