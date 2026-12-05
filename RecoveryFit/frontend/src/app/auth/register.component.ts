@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from './auth.service';
@@ -11,6 +11,7 @@ import { readableAuthError } from './auth.helpers';
   templateUrl: './register.component.html'
 })
 export class RegisterComponent {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -43,6 +44,7 @@ export class RegisterComponent {
       this.error = readableAuthError(error);
     } finally {
       this.busy = false;
+      this.changeDetector.markForCheck();
     }
   }
 }

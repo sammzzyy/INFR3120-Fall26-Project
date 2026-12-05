@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../api.service';
 import { readableApiError } from '../api-error';
@@ -11,6 +11,7 @@ import { Workout } from '../models';
   templateUrl: './workout-history.component.html'
 })
 export class WorkoutHistoryComponent implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly api = inject(ApiService);
 
   workouts: Workout[] = [];
@@ -33,6 +34,8 @@ export class WorkoutHistoryComponent implements OnInit {
       this.workouts = this.workouts.filter((item) => item.id !== workout.id);
     } catch (error: unknown) {
       this.error = readableApiError(error, 'The workout could not be deleted. Please try again.');
+    } finally {
+      this.changeDetector.markForCheck();
     }
   }
 
@@ -45,6 +48,7 @@ export class WorkoutHistoryComponent implements OnInit {
       this.error = readableApiError(error, 'Your workout history could not be loaded.');
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
   }
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../api.service';
 import { readableApiError } from '../api-error';
@@ -11,6 +11,7 @@ import { RecoveryRecord } from '../models';
   templateUrl: './recovery-history.component.html'
 })
 export class RecoveryHistoryComponent implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly api = inject(ApiService);
 
   records: RecoveryRecord[] = [];
@@ -24,6 +25,7 @@ export class RecoveryHistoryComponent implements OnInit {
       this.error = readableApiError(error, 'Your recovery history could not be loaded.');
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
   }
 
@@ -38,6 +40,8 @@ export class RecoveryHistoryComponent implements OnInit {
       this.records = this.records.filter((item) => item.id !== record.id);
     } catch (error: unknown) {
       this.error = readableApiError(error, 'The recovery record could not be deleted.');
+    } finally {
+      this.changeDetector.markForCheck();
     }
   }
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiService } from '../api.service';
@@ -12,6 +12,7 @@ import { WorkoutInput } from '../models';
   templateUrl: './workout-form.component.html'
 })
 export class WorkoutFormComponent implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -53,6 +54,7 @@ export class WorkoutFormComponent implements OnInit {
       this.error = readableApiError(error, 'The workout could not be loaded.');
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
   }
 
@@ -74,6 +76,7 @@ export class WorkoutFormComponent implements OnInit {
       this.error = readableApiError(error, 'The workout could not be saved.');
     } finally {
       this.busy = false;
+      this.changeDetector.markForCheck();
     }
   }
 }

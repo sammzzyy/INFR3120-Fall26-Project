@@ -15,6 +15,25 @@ app.use(function securityHeaders(req, res, next) {
   next();
 });
 
+// Let the hosted frontend call the API from its own origin.
+const frontendOrigin = process.env.FRONTEND_ORIGIN || 'https://recoveryfit-frontend.onrender.com';
+
+app.use('/api', function allowFrontendOrigin(req, res, next) {
+  res.vary('Origin');
+  if (req.get('Origin') !== frontendOrigin) {
+    return next();
+  }
+
+  res.setHeader('Access-Control-Allow-Origin', frontendOrigin);
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    return res.sendStatus(204);
+  }
+
+  return next();
+});
+
 function userCollection(uid, name) {
   return db.collection('users').doc(uid).collection(name);
 }
@@ -76,6 +95,20 @@ function handleDatabaseError(res, error) {
   return res.status(500).json({
     message: 'The request could not be completed. Please try again.'
   });
+}
+
+function getRecord(collection, notFoundMessage) {
+  return async function readRecord(req, res) {
+    try {
+      const snapshot = await userCollection(req.user.uid, collection).doc(req.params.id).get();
+      if (!snapshot.exists) {
+        return res.status(404).json({ message: notFoundMessage });
+      }
+      return res.json(recordFromSnapshot(snapshot));
+    } catch (error) {
+      return handleDatabaseError(res, error);
+    }
+  };
 }
 
 app.get('/api/health', function health(req, res) {
@@ -188,6 +221,9 @@ app.post('/api/workouts', requireUser, async function createWorkout(req, res) {
   }
 });
 
+app.get('/api/workouts/:id', requireUser, requireDocumentId,
+  getRecord('workouts', 'Workout record not found.'));
+
 app.put('/api/workouts/:id', requireUser, requireDocumentId, async function updateWorkout(req, res) {
   const result = validateWorkout(req.body || {});
   if (result.error) {
@@ -258,6 +294,9 @@ app.post('/api/recovery', requireUser, async function createRecovery(req, res) {
     return handleDatabaseError(res, error);
   }
 });
+
+app.get('/api/recovery/:id', requireUser, requireDocumentId,
+  getRecord('recoveryRecords', 'Recovery record not found.'));
 
 app.put('/api/recovery/:id', requireUser, requireDocumentId, async function updateRecovery(req, res) {
   const result = validateRecovery(req.body || {});
