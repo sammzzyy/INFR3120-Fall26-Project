@@ -1,22 +1,20 @@
-﻿# RecoveryFit Project 2 - Video Script
+# RecoveryFit Project 2 - Video Script
 
-This script follows the proposed roles in the README and is designed for a video of about 14-16 minutes, under the brief's 30-minute limit. Bracketed notes are directions; do not read them aloud. Each member should change any line that does not accurately describe their own work.
+A guided demo of the hosted RecoveryFit app, followed by a tour of the frontend, API, and database integration.
 
 ## Before recording
 
-- Use the deployed version of the app after Firebase and Firestore are connected.
+- Open the [deployed app](https://recoveryfit-frontend.onrender.com).
 - Create a demo account and sample records before recording. Use demo data, not personal information.
 - Make sure the dashboard has something to show.
-- Check that the latest three-slide deck contains the team details and photos.
 - Close or hide service-account files, private keys, and account passwords.
 - Make the browser and code text large enough to read. Check the microphone and screen recording before the full take.
-- Make sure the shared video link will open for the instructor.
 
 ## 0:00-0:45 - Introduction (Samuel, slide 1)
 
 [Show slide 1.]
 
-"Hi, we are [team name]. I'm Samuel Atuhiire, and I'm presenting with Mustafa Omar and Naymath Syed. This is RecoveryFit, our workout and recovery tracker. We started the project in Project 1 and expanded it for Project 2 with account sign-in, cloud storage, workout and recovery record management, and a dashboard. We will show the app first, then explain how our code and cloud data work."
+"Hi, I'm Samuel Atuhiire, and I'm presenting with Mustafa Omar and Naymath Syed. This is RecoveryFit, our workout and recovery tracker. We started the project in Project 1 and expanded it for Project 2 with account sign-in, cloud storage, workout and recovery record management, and a dashboard. We will show the app first, then explain how our code and cloud data work."
 
 ## 0:45-2:30 - Register, sign in, and sign out (Samuel)
 
@@ -104,14 +102,6 @@ This script follows the proposed roles in the README and is designed for a video
 
 ## 13:15-13:45 - Closing (all members, slide 3)
 
-[Show slide 3 with the current team photo and confirmed roles.]
+[Show slide 3.]
 
 "That was our RecoveryFit Project 2 demonstration. We showed account registration and sign-in, the dashboard, workout and recovery records, and how the API saves each user's data securely in the cloud. Thank you for watching."
-
-## Last recording check
-
-- Every member speaks and explains code or configuration they understand.
-- The demo covers all app pages and the add, view, edit, and delete actions.
-- The video is clear, readable, accessible by link, and shorter than 30 minutes.
-- The final video link is ready to share with the instructor.
-

@@ -2,6 +2,8 @@
 
 **INFR3120 – Project Part 1**
 
+[Project 2 documentation](RecoveryFit/README.md) · [Open the deployed app](https://recoveryfit-frontend.onrender.com)
+
 RecoveryFit is a workout and recovery tracking web application. It allows users to record workout sessions, record basic recovery information, and review their recent activity from a dashboard.
 
 ## Project description
@@ -49,7 +51,7 @@ RecoveryFit/
 ## Run locally
 
 1. Install Node.js.
-2. Open a terminal in the `RecoveryFit` folder.
+2. Open a terminal at the repository root.
 3. Install dependencies:
 
    ```bash
@@ -68,7 +70,7 @@ The application uses the `PORT` environment variable when the hosting platform p
 
 ## Data storage limitation
 
-This is the first project release. Workout and recovery records are held in application memory while the server is running. They are cleared when the server restarts. The current release does not claim permanent database storage.
+This is the first project release. Workout and recovery records are held in application memory while the server is running. They are cleared when the server restarts. Project 2 uses Cloud Firestore for persistent storage.
 
 ## Team members
 
@@ -76,10 +78,8 @@ This is the first project release. Workout and recovery records are held in appl
 - Mustafa Omar
 - Naymath Syed
 
-The Word document in this repository contains the project idea and the group's Part 1 responsibility summary. The group must ensure the contribution table accurately reflects the work completed by each member. Each member must also make their own identifiable GitHub commits.
+The Word document in this repository contains the project idea and the group's Part 1 responsibility summary.
 
-## Code sources and external material
+## References
 
-The project is intended to use the concepts covered in the supplied INFR3120 course materials. The application uses Express and body-parser as software dependencies. No external API integration is included.
-
-If the team has incorporated any code from an external source, that source and its author must be identified here, and the code must be explained with comments as required by the project instructions. Do not claim that external code is absent unless all group members have checked the complete project history and source files.
+Part 1 uses the INFR3120 course materials, [Express](https://expressjs.com/), and [body-parser](https://www.npmjs.com/package/body-parser).
